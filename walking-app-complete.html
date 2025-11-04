@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="ウォーキングアプリ">
+    <meta name="theme-color" content="#ec4899">
+    <title>🐾 ウォーキングアプリ - 完全版</title>
+    
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIuOCpuOCqeODvOOCreODs+OCsOOCouODl+ODqiIsCiAgInNob3J0X25hbWUiOiAi44Km44Kp44O844Kt44Oz44KwIiwKICAic3RhcnRfdXJsIjogIi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNmZmZmZmYiLAogICJ0aGVtZV9jb2xvciI6ICIjZWM0ODk5IiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxOTInIGhlaWdodD0nMTkyJyUzRSUzQ3RleHQgeD0nNTAlMjUnIHk9JzUwJTI1JyBmb250LXNpemU9JzEyMCcgdGV4dC1hbmNob3I9J21pZGRsZScgZHk9Jy4zNWVtJyUzRfCfkL4lM0MvdGV4dCUzRSUzQy9zdmclM0UiLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXQp9">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #fce7f3 0%, #ddd6fe 50%, #dbeafe 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1rem;
+            padding-bottom: 6rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ec4899 0%, #a855f7 50%, #3b82f6 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '🐾🐾🐾';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-size: 4rem;
+            opacity: 0.2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .companion-emoji {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            border: 2px solid #f9a8d4;
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ec4899;
+        }
+        
+        .stat-unit {
+            font-size: 0.75rem;
+            color: #9ca3af;
+        }
+        
+        .progress-bar {
+            background: #fce7f3;
+            border-radius: 9999px;
+            height: 0.5rem;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #ec4899 0%, #a855f7 100%);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 1rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 0.75rem;
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: 4px solid #6ee7b7;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            border: 4px solid #fca5a5;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #fce7f3 0%, #e9d5ff 100%);
+            color: #9333ea;
+            border: 2px solid #d8b4fe;
+        }
+        
+        .ai-message {
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+            border: 2px solid #fcd34d;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .ai-message-content {
+            display: flex;
+            gap: 0.75rem;
+            align-items: start;
+        }
+        
+        .ai-emoji {
+            font-size: 2rem;
+        }
+        
+        .chat-container {
+            height: 400px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: linear-gradient(135deg, #fce7f3 0%, #e9d5ff 100%);
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .chat-message {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+        }
+        
+        .chat-message.user {
+            flex-direction: row-reverse;
+        }
+        
+        .chat-bubble {
+            max-width: 75%;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+        }
+        
+        .chat-bubble.ai {
+            background: white;
+            border: 2px solid #f9a8d4;
+        }
+        
+        .chat-bubble.user {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+        }
+        
+        .chat-input-container {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid #f9a8d4;
+            border-radius: 9999px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .chat-input:focus {
+            border-color: #ec4899;
+        }
+        
+        .send-btn {
+            width: 3rem;
+            height: 3rem;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        }
+        
+        .quick-replies {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 0.5rem 0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .quick-reply-btn {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 2px solid #f9a8d4;
+            border-radius: 9999px;
+            color: #ec4899;
+            font-size: 0.875rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .ranking-item.top3 {
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+            border: 2px solid #fcd34d;
+        }
+        
+        .ranking-item.normal {
+            background: #f9fafb;
+        }
+        
+        .ranking-item.me {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border: 2px solid #60a5fa;
+        }
+        
+        .ranking-medal {
+            font-size: 2rem;
+            width: 3rem;
+            text-align: center;
+        }
+        
+        .ranking-rank {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #6b7280;
+            width: 3rem;
+            text-align: center;
+        }
+        
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        
+        .badge-item {
+            padding: 1rem;
+            border-radius: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .badge-item.unlocked {
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+            border: 2px solid #fcd34d;
+        }
+        
+        .badge-item.locked {
+            background: #f3f4f6;
+            opacity: 0.5;
+            filter: grayscale(100%);
+        }
+        
+        .badge-emoji {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stamp-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        .stamp-item {
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+            border: 2px solid #fcd34d;
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .stamp-emoji {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .checkpoint-item {
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-bottom: 0.75rem;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .checkpoint-item.visited {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border-color: #6ee7b7;
+        }
+        
+        .checkpoint-item.unvisited {
+            background: #f9fafb;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 4px solid #f9a8d4;
+            display: flex;
+            justify-content: space-around;
+            padding: 0.75rem 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            background: none;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            transition: all 0.2s;
+            padding: 0.5rem;
+        }
+        
+        .nav-btn.active {
+            color: #ec4899;
+            transform: scale(1.1);
+        }
+        
+        .nav-emoji {
+            font-size: 1.5rem;
+        }
+        
+        .nav-label {
+            font-size: 0.625rem;
+            font-weight: bold;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .badge {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: #ef4444;
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+            right: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .companion-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .companion-option {
+            padding: 1rem;
+            border-radius: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid #e5e7eb;
+            background: #f9fafb;
+        }
+        
+        .companion-option.selected {
+            background: linear-gradient(135deg, #fce7f3 0%, #e9d5ff 100%);
+            border: 4px solid #ec4899;
+            transform: scale(1.05);
+        }
+        
+        .companion-option-emoji {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            max-width: 400px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #fcd34d 0%, #fbbf24 100%);
+            color: #78350f;
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 2000;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translate(-50%, -100px); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ウォーキング画面 -->
+        <div id="walkTab" class="tab-content">
+            <div class="header">
+                <div style="position: relative; z-index: 1;">
+                    <div class="companion-emoji" id="headerCompanion">🐶</div>
+                    <h1 id="companionName">ワンちゃんと一緒</h1>
+                    <p style="font-size: 0.875rem; opacity: 0.9;">楽しくウォーキング！</p>
+                </div>
+            </div>
+            
+            <div class="card ai-message">
+                <div class="ai-message-content">
+                    <span class="ai-emoji" id="messageCompanion">🐶</span>
+                    <div style="flex: 1;">
+                        <p id="aiMessage" style="font-size: 0.875rem; font-weight: 600;">こんにちは！一緒にウォーキングを楽しみましょう！🐾</p>
+                        <p style="font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem;">タップしてお話しできるよ！💬</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">👟 歩数</div>
+                        <div class="stat-value" id="steps">0</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="stepsProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-label">🔥 カロリー</div>
+                        <div class="stat-value" id="calories">0</div>
+                        <div class="stat-unit">kcal</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="caloriesProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1rem;">
+                    <div style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border: 2px solid #93c5fd; border-radius: 1rem; padding: 0.75rem; text-align: center;">
+                        <div class="stat-label">📏 距離</div>
+                        <div style="font-size: 1.25rem; font-weight: bold; color: #3b82f6;"><span id="distance">0.00</span></div>
+                        <div class="stat-unit">km</div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #e9d5ff 0%, #d8b4fe 100%); border: 2px solid #c084fc; border-radius: 1rem; padding: 0.75rem; text-align: center;">
+                        <div class="stat-label">⏱️ 時間</div>
+                        <div style="font-size: 0.875rem; font-weight: bold; color: #9333ea;" id="duration">00:00:00</div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border: 2px solid #6ee7b7; border-radius: 1rem; padding: 0.75rem; text-align: center;">
+                        <div class="stat-label">🚶 速度</div>
+                        <div style="font-size: 1.25rem; font-weight: bold; color: #10b981;"><span id="speed">0.0</span></div>
+                        <div class="stat-unit">km/h</div>
+                    </div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%); border: 2px solid #fcd34d; border-radius: 1rem; padding: 1rem; margin-top: 1rem;">
+                    <div style="font-size: 0.875rem; font-weight: bold; color: #d97706; margin-bottom: 0.5rem;">🎯 スタンプ進捗</div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <div style="flex: 1; background: #fde68a; border-radius: 9999px; height: 1rem; overflow: hidden;">
+                            <div id="stampProgress" style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 0%; transition: width 0.3s;"></div>
+                        </div>
+                        <span id="stampCount" style="font-size: 0.875rem; font-weight: bold; color: #d97706;">0/5</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <button class="btn btn-primary" id="startBtn" onclick="toggleTracking()">🏃 スタート！</button>
+                <button class="btn btn-secondary" onclick="changeTab('chat')">🐾 キャラクター変更</button>
+            </div>
+        </div>
+        
+        <!-- チャット画面 -->
+        <div id="chatTab" class="tab-content hidden">
+            <div class="card">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="font-size: 2.5rem;" id="chatCompanion">🐶</span>
+                        <div>
+                            <div style="font-weight: bold; font-size: 1.125rem;" id="chatCompanionName">ワンちゃん</div>
+                            <div style="font-size: 0.75rem; color: #6b7280;">いつでもお話しできるよ！</div>
+                        </div>
+                    </div>
+                    <button onclick="showCompanionSelector()" style="background: rgba(236, 72, 153, 0.1); border: 2px solid #ec4899; color: #ec4899; padding: 0.5rem 1rem; border-radius: 9999px; font-size: 0.875rem; font-weight: bold; cursor: pointer;">変更</button>
+                </div>
+                
+                <div class="chat-container" id="chatContainer"></div>
+                
+                <div class="quick-replies">
+                    <button class="quick-reply-btn" onclick="quickReply('こんにちは')">こんにちは</button>
+                    <button class="quick-reply-btn" onclick="quickReply('疲れた')">疲れた</button>
+                    <button class="quick-reply-btn" onclick="quickReply('頑張る！')">頑張る！</button>
+                    <button class="quick-reply-btn" onclick="quickReply('ありがとう')">ありがとう</button>
+                    <button class="quick-reply-btn" onclick="quickReply('褒めて')">褒めて</button>
+                </div>
+                
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="メッセージを入力..." onkeypress="handleChatKeyPress(event)">
+                    <button class="send-btn" onclick="sendMessage()">💌</button>
+                </div>
+            </div>
+            
+            <div id="companionSelector" class="card hidden">
+                <h3 style="text-align: center; margin-bottom: 1rem; font-size: 1.25rem;">🐾 キャラクター選択</h3>
+                <div class="companion-selector">
+                    <div class="companion-option selected" onclick="selectCompanion('dog', '🐶', 'ワンちゃん')">
+                        <div class="companion-option-emoji">🐶</div>
+                        <div style="font-size: 0.875rem; font-weight: bold;">ワンちゃん</div>
+                    </div>
+                    <div class="companion-option" onclick="selectCompanion('cat', '🐱', 'ニャンちゃん')">
+                        <div class="companion-option-emoji">🐱</div>
+                        <div style="font-size: 0.875rem; font-weight: bold;">ニャンちゃん</div>
+                    </div>
+                    <div class="companion-option" onclick="selectCompanion('rabbit', '🐰', 'ウサちゃん')">
+                        <div class="companion-option-emoji">🐰</div>
+                        <div style="font-size: 0.875rem; font-weight: bold;">ウサちゃん</div>
+                    </div>
+                    <div class="companion-option" onclick="selectCompanion('bear', '🐻', 'クマちゃん')">
+                        <div class="companion-option-emoji">🐻</div>
+                        <div style="font-size: 0.875rem; font-weight: bold;">クマちゃん</div>
+                    </div>
+                    <div class="companion-option" onclick="selectCompanion('fox', '🦊', 'キツネちゃん')">
+                        <div class="companion-option-emoji">🦊</div>
+                        <div style="font-size: 0.875rem; font-weight: bold;">キツネちゃん</div>
+                    </div>
+                    <div class="companion-option" onclick="selectCompanion('panda', '🐼', 'パンダちゃん')">
+                        <div class="companion-option-emoji">🐼</div>
+                        <div style="font-size: 0.875rem; font-weight: bold;">パンダちゃん</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="hideCompanionSelector()" style="margin-top: 1rem;">決定</button>
+            </div>
+        </div>
+        
+        <!-- ランキング画面 -->
+        <div id="rankingsTab" class="tab-content hidden">
+            <div class="card">
+                <h2 style="text-align: center; margin-bottom: 1rem; font-size: 1.5rem;">🏆 個人ランキング</h2>
+                <div id="rankingsList"></div>
+            </div>
+            
+            <div class="card">
+                <h2 style="text-align: center; margin-bottom: 1rem; font-size: 1.5rem;">👥 グループランキング</h2>
+                <div id="groupRankingsList"></div>
+            </div>
+        </div>
+        
+        <!-- バッジ画面 -->
+        <div id="badgesTab" class="tab-content hidden">
+            <div class="card">
+                <h2 style="text-align: center; margin-bottom: 0.5rem; font-size: 1.5rem;">🎖️ バッジコレクション</h2>
+                <p style="text-align: center; color: #6b7280; margin-bottom: 1rem; font-size: 0.875rem;">
+                    <span id="badgeCount">0</span> / 15 獲得済み
+                </p>
+                
+                <div style="background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%); border-radius: 1rem; padding: 1rem; margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <span style="font-size: 0.875rem; font-weight: bold; color: #d97706;">コンプリート率</span>
+                        <span id="badgePercentage" style="font-size: 1.25rem; font-weight: bold; color: #d97706;">0%</span>
+                    </div>
+                    <div style="background: #fde68a; border-radius: 9999px; height: 0.75rem; overflow: hidden;">
+                        <div id="badgeProgressBar" style="background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); height: 100%; width: 0%; transition: width 0.3s;"></div>
+                    </div>
+                </div>
+                
+                <div class="badge-grid" id="badgeGrid"></div>
+            </div>
+        </div>
+        
+        <!-- スタンプラリー画面 -->
+        <div id="stampsTab" class="tab-content hidden">
+            <div class="card">
+                <h2 style="text-align: center; margin-bottom: 0.5rem; font-size: 1.5rem;">📍 チェックポイント</h2>
+                <p style="text-align: center; color: #6b7280; margin-bottom: 1rem; font-size: 0.875rem;">
+                    50m以内に近づくとスタンプゲット！
+                </p>
+                <div id="checkpointsList"></div>
+            </div>
+            
+            <div class="card">
+                <h2 style="text-align: center; margin-bottom: 1rem; font-size: 1.5rem;">🎫 スタンプ帳</h2>
+                <div id="stampsList"></div>
+            </div>
+        </div>
+        
+        <!-- 設定画面 -->
+        <div id="settingsTab" class="tab-content hidden">
+            <div class="card">
+                <h2 style="text-align: center; margin-bottom: 1rem; font-size: 1.5rem;">⚙️ 設定</h2>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="font-size: 1.125rem; font-weight: bold; margin-bottom: 0.75rem;">👤 プロフィール</h3>
+                    <div style="background: #f9fafb; border-radius: 1rem; padding: 1rem;">
+                        <div style="margin-bottom: 0.75rem;">
+                            <label style="display: block; font-size: 0.875rem; font-weight: 600; color: #6b7280; margin-bottom: 0.5rem;">ニックネーム</label>
+                            <input type="text" id="userName" placeholder="ウォーカー" style="width: 100%; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 0.5rem; font-size: 1rem;">
+                        </div>
+                        <button class="btn btn-primary" onclick="saveProfile()">保存</button>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="font-size: 1.125rem; font-weight: bold; margin-bottom: 0.75rem;">📊 累計記録</h3>
+                    <div style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border: 2px solid #93c5fd; border-radius: 1rem; padding: 1rem;">
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem;">
+                            <div>
+                                <p style="font-size: 0.75rem; color: #1e40af;">総距離</p>
+                                <p style="font-size: 1.5rem; font-weight: bold; color: #3b82f6;"><span id="totalDistance">0.00</span> km</p>
+                            </div>
+                            <div>
+                                <p style="font-size: 0.75rem; color: #1e40af;">総歩数</p>
+                                <p style="font-size: 1.5rem; font-weight: bold; color: #3b82f6;"><span id="totalSteps">0</span> 歩</p>
+                            </div>
+                            <div>
+                                <p style="font-size: 0.75rem; color: #1e40af;">総カロリー</p>
+                                <p style="font-size: 1.5rem; font-weight: bold; color: #3b82f6;"><span id="totalCalories">0</span> kcal</p>
+                            </div>
+                            <div>
+                                <p style="font-size: 0.75rem; color: #1e40af;">ウォーキング回数</p>
+                                <p style="font-size: 1.5rem; font-weight: bold; color: #3b82f6;"><span id="walkCount">0</span> 回</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="font-size: 1.125rem; font-weight: bold; margin-bottom: 0.75rem;">💾 データ管理</h3>
+                    <button class="btn btn-secondary" onclick="exportData()">📤 データをエクスポート</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📥 データをインポート</button>
+                    <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(event)">
+                    <button class="btn" style="background: #fee2e2; color: #dc2626; border: 2px solid #fca5a5;" onclick="resetAllData()">🗑️ 全データをリセット</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 下部ナビゲーション -->
+    <div class="bottom-nav">
+        <button class="nav-btn active" id="navWalk" onclick="changeTab('walk')">
+            <div class="nav-emoji">🚶</div>
+            <div class="nav-label">ウォーキング</div>
+        </button>
+        <button class="nav-btn" id="navChat" onclick="changeTab('chat')" style="position: relative;">
+            <div class="nav-emoji" id="navChatEmoji">🐶</div>
+            <div class="nav-label">おしゃべり</div>
+            <span class="badge"></span>
+        </button>
+        <button class="nav-btn" id="navRankings" onclick="changeTab('rankings')">
+            <div class="nav-emoji">🏆</div>
+            <div class="nav-label">ランキング</div>
+        </button>
+        <button class="nav-btn" id="navBadges" onclick="changeTab('badges')">
+            <div class="nav-emoji">🎖️</div>
+            <div class="nav-label">バッジ</div>
+        </button>
+        <button class="nav-btn" id="navStamps" onclick="changeTab('stamps')">
+            <div class="nav-emoji">📍</div>
+            <div class="nav-label">スタンプ</div>
+        </button>
+    </div>
+    
+    <script>
+        // グローバル変数
+        let isTracking = false;
+        let distance = 0;
+        let duration = 0;
+        let steps = 0;
+        let calories = 0;
+        let speed = 0;
+        let startTime = null;
+        let intervalId = null;
+        let watchId = null;
+        let lastPosition = null;
+        
+        let currentCompanion = {
+            type: 'dog',
+            emoji: '🐶',
+            name: 'ワンちゃん'
+        };
+        
+        const companions = {
+            dog: { emoji: '🐶', name: 'ワンちゃん' },
+            cat: { emoji: '🐱', name: 'ニャンちゃん' },
+            rabbit: { emoji: '🐰', name: 'ウサちゃん' },
+            bear: { emoji: '🐻', name: 'クマちゃん' },
+            fox: { emoji: '🦊', name: 'キツネちゃん' },
+            panda: { emoji: '🐼', name: 'パンダちゃん' }
+        };
+        
+        // バッジ定義
+        const badgeDefinitions = [
+            { id: 'first_walk', name: '初めての一歩', description: '最初のウォーキング完了', emoji: '👣', condition: () => getTotalStats().walkCount >= 1 },
+            { id: 'distance_5', name: '5kmウォーカー', description: '累計5km達成', emoji: '🥉', condition: () => getTotalStats().totalDistance >= 5 },
+            { id: 'distance_10', name: '10kmウォーカー', description: '累計10km達成', emoji: '🥈', condition: () => getTotalStats().totalDistance >= 10 },
+            { id: 'distance_50', name: '50kmウォーカー', description: '累計50km達成', emoji: '🥇', condition: () => getTotalStats().totalDistance >= 50 },
+            { id: 'distance_100', name: '100kmウォーカー', description: '累計100km達成', emoji: '🏆', condition: () => getTotalStats().totalDistance >= 100 },
+            { id: 'stamps_3', name: 'スタンプコレクター', description: '3つのスタンプを収集', emoji: '📮', condition: () => getStamps().length >= 3 },
+            { id: 'stamps_all', name: 'スタンプマスター', description: 'すべてのスタンプを収集', emoji: '🎖️', condition: () => getStamps().length >= 5 },
+            { id: 'speed_demon', name: 'スピードデーモン', description: '時速7km以上で歩行', emoji: '⚡', condition: () => speed >= 7 },
+            { id: 'calorie_burn', name: 'カロリーバーナー', description: '累計1000kcal消費', emoji: '🔥', condition: () => getTotalStats().totalCalories >= 1000 },
+            { id: 'step_master', name: 'ステップマスター', description: '累計10000歩達成', emoji: '👟', condition: () => getTotalStats().totalSteps >= 10000 },
+            { id: 'chat_friend', name: 'おしゃべり好き', description: 'AIと10回会話', emoji: '💬', condition: () => getChatCount() >= 10 },
+            { id: 'walk_10', name: '継続は力なり', description: '10回ウォーキング', emoji: '💪', condition: () => getTotalStats().walkCount >= 10 },
+            { id: 'walk_50', name: 'ウォーキング愛好家', description: '50回ウォーキング', emoji: '🌟', condition: () => getTotalStats().walkCount >= 50 },
+            { id: 'marathon', name: 'マラソナー', description: '1日で10km達成', emoji: '🏃', condition: () => distance >= 10 },
+            { id: 'companion_collector', name: 'キャラコレクター', description: '全キャラクターと歩く', emoji: '🎨', condition: () => getUsedCompanions().length >= 6 }
+        ];
+        
+        // チェックポイント定義
+        const checkpointDefinitions = [
+            { id: 1, name: '駅前広場', emoji: '🚉', lat: 35.6762, lng: 139.6503 },
+            { id: 2, name: '公園', emoji: '🌳', lat: 35.6812, lng: 139.6562 },
+            { id: 3, name: '神社', emoji: '⛩️', lat: 35.6850, lng: 139.6520 },
+            { id: 4, name: '商店街', emoji: '🏪', lat: 35.6795, lng: 139.6580 },
+            { id: 5, name: '図書館', emoji: '📚', lat: 35.6830, lng: 139.6490 }
+        ];
+        
+        // ダミーランキングデータ
+        const dummyRankings = [
+            { rank: 2, name: 'ランナー太郎', emoji: '🏃', distance: 123.5 },
+            { rank: 3, name: 'ウォーク花子', emoji: '🚶‍♀️', distance: 98.2 },
+            { rank: 4, name: 'スピード次郎', emoji: '⚡', distance: 87.8 },
+            { rank: 5, name: 'マラソン三郎', emoji: '👟', distance: 76.1 }
+        ];
+        
+        const dummyGroupRankings = [
+            { rank: 1, name: 'チーム疾風', emoji: '⚡', members: 8, distance: 856.3 },
+            { rank: 2, name: 'のんびり隊', emoji: '🌸', members: 6, distance: 734.2 },
+            { rank: 3, name: 'ヘルス軍団', emoji: '💪', members: 12, distance: 687.9 }
+        ];
+        
+        // LocalStorage関連
+        function saveToStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {
+                console.error('Storage error:', e);
+            }
+        }
+        
+        function getFromStorage(key, defaultValue = null) {
+            try {
+                const item = localStorage.getItem(key);
+                return item ? JSON.parse(item) : defaultValue;
+            } catch (e) {
+                console.error('Storage error:', e);
+                return defaultValue;
+            }
+        }
+        
+        function getTotalStats() {
+            return getFromStorage('totalStats', {
+                totalDistance: 0,
+                totalSteps: 0,
+                totalCalories: 0,
+                walkCount: 0
+            });
+        }
+        
+        function updateTotalStats(newDistance, newSteps, newCalories) {
+            const stats = getTotalStats();
+            stats.totalDistance += newDistance;
+            stats.totalSteps += newSteps;
+            stats.totalCalories += newCalories;
+            stats.walkCount += 1;
+            saveToStorage('totalStats', stats);
+            updateSettingsDisplay();
+        }
+        
+        function getStamps() {
+            return getFromStorage('stamps', []);
+        }
+        
+        function addStamp(checkpointId) {
+            const stamps = getStamps();
+            const checkpoint = checkpointDefinitions.find(c => c.id === checkpointId);
+            if (checkpoint && !stamps.find(s => s.id === checkpointId)) {
+                stamps.push({
+                    id: checkpointId,
+                    name: checkpoint.name,
+                    emoji: checkpoint.emoji,
+                    timestamp: new Date().toISOString()
+                });
+                saveToStorage('stamps', stamps);
+                return true;
+            }
+            return false;
+        }
+        
+        function getUnlockedBadges() {
+            return getFromStorage('unlockedBadges', []);
+        }
+        
+        function unlockBadge(badgeId) {
+            const unlocked = getUnlockedBadges();
+            if (!unlocked.includes(badgeId)) {
+                unlocked.push(badgeId);
+                saveToStorage('unlockedBadges', unlocked);
+                showNotification(`🎉 新バッジ獲得！\n${badgeDefinitions.find(b => b.id === badgeId)?.name}`);
+                return true;
+            }
+            return false;
+        }
+        
+        function getChatCount() {
+            return getFromStorage('chatCount', 0);
+        }
+        
+        function incrementChatCount() {
+            const count = getChatCount();
+            saveToStorage('chatCount', count + 1);
+        }
+        
+        function getUsedCompanions() {
+            return getFromStorage('usedCompanions', ['dog']);
+        }
+        
+        function addUsedCompanion(type) {
+            const used = getUsedCompanions();
+            if (!used.includes(type)) {
+                used.push(type);
+                saveToStorage('usedCompanions', used);
+            }
+        }
+        
+        // タブ切り替え
+        function changeTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+            document.getElementById('nav' + tabName.charAt(0).toUpperCase() + tabName.slice(1)).classList.add('active');
+            
+            // タブに応じて表示を更新
+            if (tabName === 'rankings') {
+                updateRankingsDisplay();
+            } else if (tabName === 'badges') {
+                updateBadgesDisplay();
+            } else if (tabName === 'stamps') {
+                updateStampsDisplay();
+            } else if (tabName === 'settings') {
+                updateSettingsDisplay();
+            }
+        }
+        
+        // トラッキング
+        function toggleTracking() {
+            if (!isTracking) {
+                startTracking();
+            } else {
+                stopTracking();
+            }
+        }
+        
+        function startTracking() {
+            if (!navigator.geolocation) {
+                alert('お使いのブラウザはGPS機能に対応していません');
+                return;
+            }
+            
+            isTracking = true;
+            startTime = Date.now();
+            document.getElementById('startBtn').textContent = '⏸️ ストップ';
+            document.getElementById('startBtn').className = 'btn btn-danger';
+            
+            addAIMessage(`${currentCompanion.name}「よーし！出発だね！楽しく歩こう！🐾✨」`);
+            
+            intervalId = setInterval(() => {
+                duration = Math.floor((Date.now() - startTime) / 1000);
+                updateDisplay();
+                
+                if (duration > 0 && duration % 600 === 0) {
+                    sendEncouragement();
+                }
+            }, 1000);
+            
+            watchId = navigator.geolocation.watchPosition(
+                (position) => {
+                    const { latitude, longitude } = position.coords;
+                    
+                    if (lastPosition) {
+                        const dist = calculateDistance(
+                            lastPosition.latitude,
+                            lastPosition.longitude,
+                            latitude,
+                            longitude
+                        );
+                        
+                        distance += dist / 1000;
+                        steps = Math.round(distance * 1428);
+                        calories = Math.round(distance * 50);
+                        
+                        const hours = duration / 3600;
+                        speed = hours > 0 ? distance / hours : 0;
+                        
+                        updateDisplay();
+                        checkBadges();
+                        checkCheckpoints(latitude, longitude);
+                        
+                        if (Math.floor(distance) > Math.floor(distance - dist / 1000)) {
+                            addAIMessage(`${currentCompanion.name}「すごい！${Math.floor(distance)}km達成！✨」`);
+                        }
+                    }
+                    
+                    lastPosition = { latitude, longitude };
+                },
+                (error) => {
+                    console.error('GPS error:', error);
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 5000,
+                    maximumAge: 0
+                }
+            );
+        }
+        
+        function stopTracking() {
+            isTracking = false;
+            
+            if (watchId) {
+                navigator.geolocation.clearWatch(watchId);
+                watchId = null;
+            }
+            
+            if (intervalId) {
+                clearInterval(intervalId);
+                intervalId = null;
+            }
+            
+            document.getElementById('startBtn').textContent = '🏃 スタート！';
+            document.getElementById('startBtn').className = 'btn btn-primary';
+            
+            if (distance > 0) {
+                updateTotalStats(distance, steps, calories);
+                addAIMessage(`${currentCompanion.name}「お疲れ様！${distance.toFixed(2)}km歩いたね！すごく頑張ったよ！🎉💕」`);
+                distance = 0;
+                steps = 0;
+                calories = 0;
+                duration = 0;
+                speed = 0;
+                updateDisplay();
+                checkBadges();
+            }
+        }
+        
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371000;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = 
+                Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon/2) * Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+        
+        function updateDisplay() {
+            document.getElementById('distance').textContent = distance.toFixed(2);
+            document.getElementById('steps').textContent = steps.toLocaleString();
+            document.getElementById('calories').textContent = calories;
+            document.getElementById('speed').textContent = speed.toFixed(1);
+            
+            const hrs = Math.floor(duration / 3600);
+            const mins = Math.floor((duration % 3600) / 60);
+            const secs = duration % 60;
+            document.getElementById('duration').textContent = 
+                `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            
+            const stepsGoal = 10000;
+            const caloriesGoal = 300;
+            document.getElementById('stepsProgress').style.width = `${Math.min((steps / stepsGoal) * 100, 100)}%`;
+            document.getElementById('caloriesProgress').style.width = `${Math.min((calories / caloriesGoal) * 100, 100)}%`;
+            
+            const stamps = getStamps();
+            document.getElementById('stampProgress').style.width = `${(stamps.length / checkpointDefinitions.length) * 100}%`;
+            document.getElementById('stampCount').textContent = `${stamps.length}/${checkpointDefinitions.length}`;
+        }
+        
+        function sendEncouragement() {
+            const messages = [
+                `${currentCompanion.name}「いい調子だよ！このペースで頑張って！🐾」`,
+                `${currentCompanion.name}「わぁ、もうこんなに歩いたんだね！すごい！✨」`,
+                `${currentCompanion.name}「一緒に歩けて楽しいな〜！💕」`,
+                `${currentCompanion.name}「疲れてない？無理しないでね！」`
+            ];
+            const message = messages[Math.floor(Math.random() * messages.length)];
+            updateAIMessage(message);
+        }
+        
+        function updateAIMessage(message) {
+            document.getElementById('aiMessage').textContent = message;
+        }
+        
+        // チェックポイント
+        function checkCheckpoints(lat, lng) {
+            checkpointDefinitions.forEach(checkpoint => {
+                const dist = calculateDistance(lat, lng, checkpoint.lat, checkpoint.lng);
+                if (dist <= 50) {
+                    if (addStamp(checkpoint.id)) {
+                        addAIMessage(`${currentCompanion.name}「やったね！${checkpoint.name}でスタンプゲット！🎉」`);
+                        updateDisplay();
+                        checkBadges();
+                    }
+                }
+            });
+        }
+        
+        // バッジチェック
+        function checkBadges() {
+            badgeDefinitions.forEach(badge => {
+                if (badge.condition() && !getUnlockedBadges().includes(badge.id)) {
+                    unlockBadge(badge.id);
+                }
+            });
+            updateBadgesDisplay();
+        }
+        
+        // チャット
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            addChatMessage(message, 'user');
+            input.value = '';
+            incrementChatCount();
+            checkBadges();
+            
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                addChatMessage(response, 'ai');
+            }, 500);
+        }
+        
+        function quickReply(message) {
+            document.getElementById('chatInput').value = message;
+            sendMessage();
+        }
+        
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+        
+        function addChatMessage(message, type) {
+            const container = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${type}`;
+            
+            const emoji = type === 'ai' ? currentCompanion.emoji : '👤';
+            const time = new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
+            
+            messageDiv.innerHTML = `
+                <span style="font-size: 2rem;">${emoji}</span>
+                <div class="chat-bubble ${type}">
+                    <p style="font-size: 0.875rem;">${message}</p>
+                    <p style="font-size: 0.625rem; color: ${type === 'ai' ? '#9ca3af' : 'rgba(255,255,255,0.7)'}; margin-top: 0.25rem;">${time}</p>
+                </div>
+            `;
+            
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function addAIMessage(message) {
+            addChatMessage(message, 'ai');
+            updateAIMessage(message);
+        }
+        
+        function generateAIResponse(message) {
+            const lower = message.toLowerCase();
+            
+            if (lower.includes('こんにちは') || lower.includes('おはよう') || lower.includes('こんばんは')) {
+                return `${currentCompanion.name}「${message}！今日も一緒に歩こうね！🐾」`;
+            }
+            
+            if (lower.includes('疲れ') || lower.includes('つかれ')) {
+                return `${currentCompanion.name}「お疲れ様！無理しないでね。少し休憩する？水分補給も忘れずに！💧」`;
+            }
+            
+            if (lower.includes('頑張') || lower.includes('がんば')) {
+                return `${currentCompanion.name}「わぁ！やる気満々だね！一緒に頑張ろう！💪✨」`;
+            }
+            
+            if (lower.includes('ありがと')) {
+                return `${currentCompanion.name}「どういたしまして！いつでも応援してるよ！😊💕」`;
+            }
+            
+            if (lower.includes('褒め') || lower.includes('ほめ')) {
+                return `${currentCompanion.name}「あなた、本当に頑張ってるね！毎日コツコツ続けてて偉いよ！🌟 私も嬉しい！」`;
+            }
+            
+            if (lower.includes('かわいい') || lower.includes('可愛い')) {
+                return `${currentCompanion.name}「えへへ、ありがとう！照れちゃうな〜💕 あなたも素敵だよ！」`;
+            }
+            
+            if (lower.includes('距離')) {
+                const stats = getTotalStats();
+                return `${currentCompanion.name}「累計で${stats.totalDistance.toFixed(2)}km歩いたよ！すごいね！📏」`;
+            }
+            
+            const responses = [
+                `${currentCompanion.name}「うんうん、聞いてるよ！一緒に頑張ろうね！😊」`,
+                `${currentCompanion.name}「そうなんだね！教えてくれてありがとう！🐾」`,
+                `${currentCompanion.name}「なるほど〜！面白いね！✨」`,
+                `${currentCompanion.name}「いつでも話しかけてね！一緒にいるよ！💕」`
+            ];
+            
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+        
+        // キャラクター選択
+        function showCompanionSelector() {
+            document.getElementById('companionSelector').classList.remove('hidden');
+        }
+        
+        function hideCompanionSelector() {
+            document.getElementById('companionSelector').classList.add('hidden');
+        }
+        
+        function selectCompanion(type, emoji, name) {
+            currentCompanion = { type, emoji, name };
+            addUsedCompanion(type);
+            checkBadges();
+            
+            document.querySelectorAll('.companion-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            event.currentTarget.classList.add('selected');
+            
+            document.getElementById('headerCompanion').textContent = emoji;
+            document.getElementById('companionName').textContent = name + 'と一緒';
+            document.getElementById('messageCompanion').textContent = emoji;
+            document.getElementById('chatCompanion').textContent = emoji;
+            document.getElementById('chatCompanionName').textContent = name;
+            document.getElementById('navChatEmoji').textContent = emoji;
+            
+            addAIMessage(`${name}「よろしくね！一緒に楽しくウォーキングしよう！${emoji}」`);
+        }
+        
+        // ランキング表示
+        function updateRankingsDisplay() {
+            const stats = getTotalStats();
+            const myData = {
+                rank: 1,
+                name: getFromStorage('userName', 'あなた'),
+                emoji: currentCompanion.emoji,
+                distance: stats.totalDistance
+            };
+            
+            const allRankings = [myData, ...dummyRankings].sort((a, b) => b.distance - a.distance);
+            allRankings.forEach((item, index) => {
+                item.rank = index + 1;
+            });
+            
+            const rankingsList = document.getElementById('rankingsList');
+            rankingsList.innerHTML = '';
+            
+            allRankings.forEach(item => {
+                const isMe = item.name === myData.name;
+                const div = document.createElement('div');
+                div.className = `ranking-item ${item.rank <= 3 ? 'top3' : 'normal'} ${isMe ? 'me' : ''}`;
+                
+                let medal = '';
+                if (item.rank === 1) medal = '🥇';
+                else if (item.rank === 2) medal = '🥈';
+                else if (item.rank === 3) medal = '🥉';
+                
+                div.innerHTML = `
+                    <div class="${medal ? 'ranking-medal' : 'ranking-rank'}">${medal || item.rank}</div>
+                    <span style="font-size: 2rem;">${item.emoji}</span>
+                    <div style="flex: 1;">
+                        <p style="font-weight: bold;">${item.name}</p>
+                        ${isMe ? '<p style="font-size: 0.75rem; color: #3b82f6;">YOU</p>' : ''}
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 1.25rem; font-weight: bold; color: #3b82f6;">${item.distance.toFixed(1)}</p>
+                        <p style="font-size: 0.75rem; color: #6b7280;">km</p>
+                    </div>
+                `;
+                
+                rankingsList.appendChild(div);
+            });
+            
+            // グループランキング
+            const groupRankingsList = document.getElementById('groupRankingsList');
+            groupRankingsList.innerHTML = '';
+            
+            dummyGroupRankings.forEach(group => {
+                const div = document.createElement('div');
+                div.className = `ranking-item ${group.rank <= 3 ? 'top3' : 'normal'}`;
+                
+                let medal = '';
+                if (group.rank === 1) medal = '👑';
+                else if (group.rank === 2) medal = '🥈';
+                else if (group.rank === 3) medal = '🥉';
+                
+                div.innerHTML = `
+                    <div class="${medal ? 'ranking-medal' : 'ranking-rank'}">${medal || group.rank}</div>
+                    <span style="font-size: 2rem;">${group.emoji}</span>
+                    <div style="flex: 1;">
+                        <p style="font-weight: bold;">${group.name}</p>
+                        <p style="font-size: 0.75rem; color: #6b7280;">${group.members}人のメンバー</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 1.25rem; font-weight: bold; color: #a855f7;">${group.distance.toFixed(1)}</p>
+                        <p style="font-size: 0.75rem; color: #6b7280;">km</p>
+                    </div>
+                `;
+                
+                groupRankingsList.appendChild(div);
+            });
+        }
+        
+        // バッジ表示
+        function updateBadgesDisplay() {
+            const unlocked = getUnlockedBadges();
+            const badgeGrid = document.getElementById('badgeGrid');
+            badgeGrid.innerHTML = '';
+            
+            badgeDefinitions.forEach(badge => {
+                const isUnlocked = unlocked.includes(badge.id);
+                const div = document.createElement('div');
+                div.className = `badge-item ${isUnlocked ? 'unlocked' : 'locked'}`;
+                div.onclick = () => showBadgeModal(badge, isUnlocked);
+                
+                div.innerHTML = `
+                    <div class="badge-emoji">${badge.emoji}</div>
+                    <p style="font-size: 0.75rem; font-weight: bold;">${badge.name}</p>
+                    ${isUnlocked ? '<p style="font-size: 0.625rem; color: #10b981; margin-top: 0.25rem;">✓</p>' : ''}
+                `;
+                
+                badgeGrid.appendChild(div);
+            });
+            
+            document.getElementById('badgeCount').textContent = unlocked.length;
+            const percentage = Math.round((unlocked.length / badgeDefinitions.length) * 100);
+            document.getElementById('badgePercentage').textContent = percentage + '%';
+            document.getElementById('badgeProgressBar').style.width = percentage + '%';
+        }
+        
+        function showBadgeModal(badge, isUnlocked) {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.onclick = (e) => {
+                if (e.target === modal) modal.remove();
+            };
+            
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div style="text-align: center;">
+                        <div style="font-size: 5rem; margin-bottom: 1rem; ${!isUnlocked ? 'filter: grayscale(100%); opacity: 0.5;' : ''}">${badge.emoji}</div>
+                        <h3 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 0.5rem;">${badge.name}</h3>
+                        <p style="color: #6b7280; margin-bottom: 1rem;">${badge.description}</p>
+                        ${isUnlocked 
+                            ? '<div style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); color: #065f46; padding: 0.75rem; border-radius: 0.5rem; font-weight: bold;">✅ 獲得済み</div>'
+                            : '<div style="background: #f3f4f6; color: #6b7280; padding: 0.75rem; border-radius: 0.5rem; font-weight: bold;">🔒 未獲得</div>'
+                        }
+                        <button class="btn btn-primary" onclick="this.closest('.modal').remove()" style="margin-top: 1rem;">閉じる</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+        
+        // スタンプ表示
+        function updateStampsDisplay() {
+            const stamps = getStamps();
+            
+            // チェックポイント一覧
+            const checkpointsList = document.getElementById('checkpointsList');
+            checkpointsList.innerHTML = '';
+            
+            checkpointDefinitions.forEach(checkpoint => {
+                const visited = stamps.find(s => s.id === checkpoint.id);
+                const div = document.createElement('div');
+                div.className = `checkpoint-item ${visited ? 'visited' : 'unvisited'}`;
+                
+                div.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span style="font-size: 2.5rem;">${checkpoint.emoji}</span>
+                        <div style="flex: 1;">
+                            <p style="font-weight: bold; font-size: 1.125rem;">${visited ? '✅' : '📍'} ${checkpoint.name}</p>
+                            <p style="font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem;">
+                                ${visited ? `訪問日時: ${new Date(visited.timestamp).toLocaleString('ja-JP')}` : '未訪問'}
+                            </p>
+                        </div>
+                    </div>
+                `;
+                
+                checkpointsList.appendChild(div);
+            });
+            
+            // スタンプ帳
+            const stampsList = document.getElementById('stampsList');
+            
+            if (stamps.length === 0) {
+                stampsList.innerHTML = `
+                    <div style="text-center; padding: 3rem;">
+                        <p style="font-size: 4rem; margin-bottom: 1rem;">📍</p>
+                        <p style="color: #6b7280;">まだスタンプがありません</p>
+                        <p style="font-size: 0.875rem; color: #9ca3af; margin-top: 0.5rem;">チェックポイントを訪れてスタンプを集めよう！</p>
+                    </div>
+                `;
+            } else {
+                stampsList.innerHTML = '<div class="stamp-grid"></div>';
+                const grid = stampsList.querySelector('.stamp-grid');
+                
+                stamps.forEach(stamp => {
+                    const div = document.createElement('div');
+                    div.className = 'stamp-item';
+                    
+                    div.innerHTML = `
+                        <div class="stamp-emoji">${stamp.emoji}</div>
+                        <p style="font-weight: bold;">${stamp.name}</p>
+                        <p style="font-size: 0.625rem; color: #6b7280; margin-top: 0.5rem;">
+                            ${new Date(stamp.timestamp).toLocaleDateString('ja-JP')}
+                        </p>
+                    `;
+                    
+                    grid.appendChild(div);
+                });
+                
+                if (stamps.length === checkpointDefinitions.length) {
+                    const complete = document.createElement('div');
+                    complete.style.cssText = 'margin-top: 1rem; background: linear-gradient(135deg, #fcd34d 0%, #fbbf24 100%); border-radius: 1rem; padding: 1.5rem; text-align: center;';
+                    complete.innerHTML = `
+                        <p style="font-size: 3rem; margin-bottom: 0.5rem;">🎉</p>
+                        <p style="font-weight: bold; font-size: 1.25rem; color: #78350f;">コンプリート！</p>
+                        <p style="font-size: 0.875rem; color: #92400e; margin-top: 0.5rem;">すべてのスタンプを集めました！</p>
+                    `;
+                    stampsList.appendChild(complete);
+                }
+            }
+        }
+        
+        // 設定表示
+        function updateSettingsDisplay() {
+            const stats = getTotalStats();
+            document.getElementById('totalDistance').textContent = stats.totalDistance.toFixed(2);
+            document.getElementById('totalSteps').textContent = stats.totalSteps.toLocaleString();
+            document.getElementById('totalCalories').textContent = stats.totalCalories.toLocaleString();
+            document.getElementById('walkCount').textContent = stats.walkCount;
+            
+            const userName = getFromStorage('userName', '');
+            document.getElementById('userName').value = userName;
+        }
+        
+        function saveProfile() {
+            const userName = document.getElementById('userName').value.trim() || 'ウォーカー';
+            saveToStorage('userName', userName);
+            showNotification('プロフィールを保存しました！');
+        }
+        
+        // データ管理
+        function exportData() {
+            const data = {
+                version: '1.0',
+                exportDate: new Date().toISOString(),
+                totalStats: getTotalStats(),
+                stamps: getStamps(),
+                unlockedBadges: getUnlockedBadges(),
+                chatCount: getChatCount(),
+                usedCompanions: getUsedCompanions(),
+                userName: getFromStorage('userName', 'ウォーカー')
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `walking-app-data-${Date.now()}.json`;
+            link.click();
+            
+            showNotification('データをエクスポートしました！');
+        }
+        
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (confirm('データをインポートしますか？\n現在のデータは上書きされます。')) {
+                        saveToStorage('totalStats', data.totalStats || {});
+                        saveToStorage('stamps', data.stamps || []);
+                        saveToStorage('unlockedBadges', data.unlockedBadges || []);
+                        saveToStorage('chatCount', data.chatCount || 0);
+                        saveToStorage('usedCompanions', data.usedCompanions || []);
+                        saveToStorage('userName', data.userName || 'ウォーカー');
+                        
+                        updateSettingsDisplay();
+                        updateDisplay();
+                        showNotification('データをインポートしました！');
+                    }
+                } catch (error) {
+                    alert('ファイルの読み込みに失敗しました。');
+                    console.error(error);
+                }
+            };
+            reader.readAsText(file);
+        }
+        
+        function resetAllData() {
+            if (confirm('本当に全データをリセットしますか？\nこの操作は取り消せません。')) {
+                if (confirm('最終確認：全データが削除されます。よろしいですか？')) {
+                    localStorage.clear();
+                    location.reload();
+                }
+            }
+        }
+        
+        // 通知
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <span style="font-size: 2rem;">🎉</span>
+                    <p style="font-weight: bold;">${message}</p>
+                </div>
+            `;
+            
+            document.body.appendChild(notif);
+            
+            setTimeout(() => {
+                notif.style.opacity = '0';
+                notif.style.transition = 'opacity 0.3s';
+                setTimeout(() => notif.remove(), 300);
+            }, 3000);
+        }
+        
+        // 初期化
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🐾 ウォーキングアプリが起動しました！');
+            
+            // 初回メッセージ
+            addChatMessage('こんにちは！一緒にウォーキングを楽しみましょう！🐾', 'ai');
+            
+            // 表示更新
+            updateDisplay();
+            updateSettingsDisplay();
+            updateBadgesDisplay();
+            updateStampsDisplay();
+            checkBadges();
+            
+            // Service Worker登録
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('data:text/javascript,self.addEventListener("install",e=>self.skipWaiting());self.addEventListener("activate",e=>self.clients.claim());')
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            }
+        });
+    </script>
+</body>
+</html>
